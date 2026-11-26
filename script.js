@@ -1,5 +1,5 @@
 // Replace this with your verified business enquiry email before publishing.
-const BUSINESS_EMAIL = "REPLACE-WITH-YOUR-EMAIL@example.com";
+const BUSINESS_EMAIL = "info.curegenixpharma@gmail.com";
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
