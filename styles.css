@@ -137,5 +137,49 @@
       .approach-grid { grid-template-columns: 1fr; gap: 13px; } .global { padding-bottom: 75px; } .global-panel { padding: 35px 25px; display: block; } .global-mark { display: none; }
       .form-row { grid-template-columns: 1fr; gap: 0; } .contact-card { padding: 22px; }
       .footer-inner { align-items: flex-start; flex-direction: column; } .footer-copy { text-align: left; }
+      
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* CUREGENIX OFFICIAL COMPANY LOGO */
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+/* NAVBAR BRAND ALIGNMENT */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* FOOTER LOGO */
+
+footer .brand-logo {
+  width: 58px;
+  height: 58px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+/* MOBILE LOGO */
+
+@media (max-width: 680px) {
+  .brand-logo {
+    width: 47px;
+    height: 47px;
+  }
+
+  footer .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+}
