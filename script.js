@@ -1,38 +1,113 @@
-// Replace this with your verified business enquiry email before publishing.
-const BUSINESS_EMAIL = "info.curegenixpharma@gmail.com";
 
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
+// MOBILE NAVIGATION
 
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-});
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.textContent = isOpen ? '×' : '☰';
   });
-});
 
-document.getElementById("year").textContent = new Date().getFullYear();
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
 
-document.getElementById("enquiry-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const status = document.getElementById("form-status");
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+}
 
-  if (BUSINESS_EMAIL.startsWith("REPLACE-")) {
-    status.textContent = "Please add your verified company email in script.js before using the enquiry form.";
-    return;
-  }
 
-  const form = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(`Website enquiry: ${form.get("interest")}`);
-  const body = encodeURIComponent(
-    `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nEnquiry type: ${form.get("interest")}\n\nMessage:\n${form.get("message")}`
-  );
-  window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-});
+// AUTOMATIC COPYRIGHT YEAR
+
+const yearElement = document.getElementById('year');
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+  revealElements.forEach(element => {
+    element.classList.add('visible');
+  });
+}
+
+
+// CONTACT FORM
+
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+
+  contactForm.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    const data = new FormData(contactForm);
+
+    // ADD YOUR OFFICIAL COMPANY EMAIL HERE
+    const companyEmail = 'YOUR-OFFICIAL-EMAIL@example.com';
+
+    if (companyEmail.includes('YOUR-OFFICIAL-EMAIL')) {
+      alert(
+        'Please add your official company email in script.js first.'
+      );
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      'Website Enquiry - ' + (data.get('name') || 'New Enquiry')
+    );
+
+    const body = encodeURIComponent(
+
+      'Name: ' + data.get('name') +
+
+      '\nCompany: ' + data.get('company') +
+
+      '\nEmail: ' + data.get('email') +
+
+      '\nPhone: ' + data.get('phone') +
+
+      '\n\nMessage:\n' + data.get('message')
+
+    );
+
+    window.location.href =
+      `mailto:${companyEmail}?subject=${subject}&body=${body}`;
+
+  });
+
+}
